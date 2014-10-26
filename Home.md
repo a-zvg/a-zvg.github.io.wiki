@@ -4,4 +4,4 @@
   - [[stream]]
 - **vim**
 - **Windows**
-  - [[Настройка Avast]]
+  - [[Настройка Windows XP]]
