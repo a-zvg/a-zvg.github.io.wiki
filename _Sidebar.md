@@ -3,3 +3,5 @@
 - **libc++**
   - [[stream]]
 - **vim**
+- **Windows**
+  - [[Настройка Windows XP]]
