@@ -1,6 +1,6 @@
 ##### Настройка Windows XP
 ###### Работа с символьными ссылками
-Скачать утилиту `junction.exe` с `http://technet.microsoft.com` и скопировать ее в `C:\Windows\system32`.
+Скачать утилиту `junction.exe` с сайта [Microsoft TechNet](http://technet.microsoft.com) и скопировать ее в `C:\Windows\system32`.
 
 Утилита может работать только с ссылками на каталоги.
 
