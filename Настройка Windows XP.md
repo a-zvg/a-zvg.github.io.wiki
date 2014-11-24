@@ -10,13 +10,14 @@
 
 ##### Настройка Avast
 ###### Отключение Win32: Evo-Gen
-В файле `C:\Documents and Settings\All Users\Application Data\AVAST Software\Avast\avast5.ini` в секцию `[Scanner]` дописать параметр `DisableEvogen=1`.
+Во избежание постоянного ложного срабатывания антивируса с переносом подозрительного файла в карантин в файле `C:\Documents and Settings\All Users\Application Data\AVAST Software\Avast\avast5.ini` в секцию `[Scanner]` дописать параметр `DisableEvogen=1`.
 
 ##### Настройка Chromium
 ###### Смена пользовательской директории
 К запуску браузера добавить опцию `--user-data-dir=[Путь]`, где `Путь` - путь к директории `User Data`.
 
-P.S.: Однако при открытии Chromium как браузера по умолчанию, он запускается без опций, что приводит к потери настроек. Поэтому решением является создание к каталогу хранения настроек по умолчанию символьной ссылки: `C:\Documents and Settings\[Имя пользователя]\Local Settings\Application Data\Chromium\User Data`.
+P.S.: Однако при открытии Chromium как браузера по умолчанию, он запускается без опций, что приводит к потери настроек.
+
 ###### Добавление Flash Player плагина
   - скачать PPAPI версию плагина для Chromium с сайта [Adobe Labs](http://labs.adobe.com/downloads/flashplayer.html);
   - к запуску браузера добавить опцию `--ppapi-flash-path=[Путь]`, где `Путь` - путь к библиотеке `pepflashplayer*.dll`, и опцию `--ppapi-flash-version=[Версия]` во избежание неправильного определения версии браузером с последующим отключением плагина;
