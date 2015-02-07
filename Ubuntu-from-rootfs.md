@@ -24,7 +24,7 @@
   - `# for f in dev/pts dev proc sys; do umount /mnt/$f; done`
 
 ##### Настройка системы
-###### Локаль
+###### Русская кодировка
 1. `# dpkg-reconfigure console-setup`
 2. Выбрать кодировку (character set): `. Combined - Latin; Slavic Cyrillic; Greek`
 3. `# update-locate LANG=C.UTF-8`
