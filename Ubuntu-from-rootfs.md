@@ -23,7 +23,17 @@
   - `# exit`
   - `# for f in dev/pts dev proc sys; do umount /mnt/$f; done`
 
-##### Настройка системы
+##### Настройка системы 
+###### Настройка сети
+ 1. `# apt-get install iw wpasupplicant`
+ 2. Командой `# iw dev` найти имя интерфейса беспроводного модуля
+ 3. В файл `/etc/network/interfaces` добавить строчку `iface имя_интерфейса inet dhcp`
+
+- `# iw имя_интерфейса scan | less` для получить список доступных беспроводных сетей (SSID)
+- `# wpa_supplicant -B -i имя_интерфейса -c <(wpa_passphrase желаемая_SSID пароль_к_сети) && ifup имя_интерфейса` для подключения к сети
+- `ifdown имя_интерфейса && pkill wpa_supplicant` для отключения от сети
+- `iw имя_интерфейса link` для получения статуса беспроводного интерфейса
+
 ###### Русская кодировка
 1. `# dpkg-reconfigure console-setup`
 2. Выбрать кодировку (character set): `. Combined - Latin; Slavic Cyrillic; Greek`
