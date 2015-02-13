@@ -25,20 +25,20 @@
 
 ##### Настройка системы 
 ###### Настройка сети
- 1. `# apt-get install iw wpasupplicant`
- 2. Командой `# iw dev` найти имя интерфейса беспроводного модуля
- 3. В файл `/etc/network/interfaces` добавить строчку `iface имя_интерфейса inet dhcp`
+`# apt-get install iw wpasupplicant`
 
+- `# iw dev` для определения имени интерфейса беспроводного модуля
 - `# iw имя_интерфейса scan | less` для получить список доступных беспроводных сетей (SSID)
-- `# wpa_supplicant -B -i имя_интерфейса -c <(wpa_passphrase желаемая_SSID пароль_к_сети) && ifup имя_интерфейса` для подключения к сети
+- `# wpa_supplicant -B -i имя_интерфейса -c <(wpa_passphrase желаемая_SSID пароль_к_сети) && dhclient имя_интерфейса` для подключения к сети
 - `ifdown имя_интерфейса && pkill wpa_supplicant` для отключения от сети
 - `iw имя_интерфейса link` для получения статуса беспроводного интерфейса
 
 ###### Русская кодировка
 1. `# dpkg-reconfigure console-setup`
 2. Выбрать кодировку (character set): `. Combined - Latin; Slavic Cyrillic; Greek`
-3. `# update-locate LANG=C.UTF-8`
-4. Перелогиниться
+3. `# locale -a` для получения списка доступных локалей
+4. `# update-locate LANG=C.UTF-8`
+5. Перелогиниться
 
 P.S. Для локализации консоли добавить:
 
@@ -49,3 +49,18 @@ P.S. Для локализации консоли добавить:
 ###### Остановка низкоуровневых сообщений в консоли
 В файле `/etc/sysctl.conf` раскоментировать строчку
   > kernel.printk = 3 4 1 3
+
+###### Установка X и Awesome
+`# apt-get install xorg awesome`
+
+###### Звук
+  - `# apt-get install alsa-base pulseaudio'
+  - `# cp -f ChromeOS:/usr/share/alsa/ucm/DAISY-I2S/* /usr/share/alsa/ucm/DAISY-I2S/`
+  - `# alsaucm -c DAISY-I2S`
+  - создать файл `/etc/asound.conf` для использования pulseaudio по умолчанию следующего содержания:
+```
+pcm.pulse { type pulse }
+ctl.pulse { type pulse }
+pcm.!default { type pulse }
+ctl.!default { type pulse }
+```
