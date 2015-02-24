@@ -46,6 +46,12 @@ P.S. Для локализации консоли добавить:
 3. `# update-locate LANG=ru_RU.UTF-8`
 4. Перелогиниться
 
+###### Раскладка клавиатуры
+- командой `showkey` определить конечный набор клавиш клавиатуры
+- в соответствии отредактировать файл `/etc/console-setup/cached.kmap.gz`
+- необходимые комбинации клавиш указываются там же, используя модификаторы, которым соответствует расположение значения клавиши относительно ее кода (http://manpages.ubuntu.com/manpages/karmic/man5/keymaps.5.html)
+- `loadkeys` для загрузки указанной раскладки клавиатуры
+
 ###### Остановка низкоуровневых сообщений в консоли
 В файле `/etc/sysctl.conf` раскоментировать строчку
   > kernel.printk = 3 4 1 3
@@ -54,7 +60,7 @@ P.S. Для локализации консоли добавить:
 `# apt-get install xorg awesome`
 
 ###### Звук
-  - `# apt-get install alsa-base pulseaudio'
+  - `# apt-get install alsa-base pulseaudio`
   - `# cp -f ChromeOS:/usr/share/alsa/ucm/DAISY-I2S/* /usr/share/alsa/ucm/DAISY-I2S/`
   - `# alsaucm -c DAISY-I2S`
   - создать файл `/etc/asound.conf` для использования pulseaudio по умолчанию следующего содержания:
