@@ -28,6 +28,10 @@
 В файле `/etc/sysctl.conf` раскоментировать строчку
   > kernel.printk = 3 4 1 3
 
+###### Отключение затухания экрана
+- добавить параметр ядра `consoleblank=0` в `GRUB_CMDLINE_LINUX_DEFAULT` файла `/etc/default/grub`
+- `# update-grub`
+
 ###### Настройка сети
 `# apt-get install iw wpasupplicant`
 
